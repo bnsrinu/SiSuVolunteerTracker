@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check a SiSu certificate</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>Check a certificate</h1>
+  <p class="muted">Type the certificate number printed at the bottom left of a SiSu volunteer hours certificate, for example SISU-74LH-EPPP.</p>
+  <div class="card">
+    <form id="f">
+      <label for="no">Certificate number</label>
+      <input id="no" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SISU-XXXX-XXXX">
+      <button id="go" type="submit">Check certificate</button>
+    </form>
+    <div id="msg" class="msg" role="status" hidden></div>
+    <dl id="out"></dl>
+  </div>
+  <p class="muted">A match means SiSu issued a certificate with this number for these approved hours. Compare the name, hours and dates with the document you were given. The volunteer's email address is never shown here.</p>
+</main>
+<script src="config.js"></script>
+<script src="assets/portal.js"></script>
+<script>
+  const { $, call, show, rows, day } = Sisu;
+  async function check() {
+    rows($('out'), []);
+    const d = await call('publicCertificate', { certificateNo: $('no').value.trim() }, $('msg'), $('go'));
+    if (!d) return;
+    if (!d.found) return show($('msg'), 'err', 'No certificate with this number was issued by SiSu. Check the number and try again.');
+    const c = d.certificate;
+    show($('msg'), 'ok', 'This certificate was issued by SiSu.');
+    rows($('out'), [['Certificate number', c.certificateNo], ['Volunteer', c.volunteerName], ['Organization', c.orgName],
+      ['Approved hours', c.totalHours], ['Period', c.allHours ? 'All approved hours up to ' + day(c.to) : day(c.from) + ' – ' + day(c.to)],
+      ['Entries', c.entries], ['Events', c.events], ['Signed by', [c.signerName, c.signerTitle].filter(Boolean).join(', ')], ['Issued', day(c.issuedAt)]]);
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); check(); });
+  // A link such as certificate.html?no=SISU-74LH-EPPP (for example from a QR code) checks straight away.
+  const no = new URLSearchParams(location.search).get('no');
+  if (no) { $('no').value = no.slice(0, 40); check(); }
+</script>
+</body>
+</html>

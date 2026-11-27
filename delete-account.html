@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Delete your SiSu account</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>Delete your SiSu account</h1>
+  <p class="muted">SiSu Volunteer Tracker (<span id="pkg"></span>). You can also do this in the app under <b>My profile › Delete my account</b>.</p>
+  <div class="card">
+    <p class="muted"><b>What is deleted:</b> your name, email, phone, address, sign-ins, notification settings, notifications and feedback.<br>
+      <b>What is kept:</b> volunteer hours, certificates and approvals the organizations need for their records, anonymized as
+      "Deleted volunteer" / "Deleted user" so they no longer identify you, and anonymous security logs.<br>
+      <b>When:</b> requests are reviewed by your organization or SiSu and completed within 30 days.</p>
+    <form id="f">
+      <label for="email">Email address of your SiSu account</label>
+      <input id="email" type="email" required maxlength="200" autocomplete="email">
+      <label id="kindLabel">I am a</label>
+      <div class="row" role="radiogroup" aria-labelledby="kindLabel">
+        <label><input type="radio" name="kind" value="volunteer" checked> Volunteer</label>
+        <label><input type="radio" name="kind" value="team"> Team member / owner</label>
+      </div>
+      <label for="key" id="keyLabel">An event code you joined (e.g. DM26-7QK4)</label>
+      <input id="key" required maxlength="40" autocomplete="off" spellcheck="false">
+      <label for="reason">Reason (optional)</label>
+      <textarea id="reason" rows="3" maxlength="500"></textarea>
+      <button id="go" class="danger" type="submit">Request account deletion</button>
+    </form>
+    <div id="msg" class="msg" role="status" hidden></div>
+  </div>
+  <p class="muted">For your safety this page gives the same answer whether or not the details match an account.</p>
+</main>
+<script src="config.js"></script>
+<script src="assets/portal.js"></script>
+<script>
+  const { $, cfg, call, show, publicConfig } = Sisu;
+  $('pkg').textContent = cfg.androidPackage || '';
+  publicConfig();   // loads the reCAPTCHA setting early
+  const team = () => document.querySelector('input[name=kind]:checked').value === 'team';
+  document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', () => {
+    $('keyLabel').textContent = team() ? 'Your organization account key (e.g. K7QM-4XPT)' : 'An event code you joined (e.g. DM26-7QK4)';
+  }));
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = { email: $('email').value.trim(), reason: $('reason').value.trim() };
+    body[team() ? 'accountKey' : 'eventCode'] = $('key').value.trim();
+    const d = await call('deletionRequest', body, $('msg'), $('go'));
+    if (!d) return;
+    show($('msg'), 'ok', d.message);
+    $('f').reset();
+  });
+</script>
+</body>
+</html>

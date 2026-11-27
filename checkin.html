@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check a SiSu event code</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>Check an event code</h1>
+  <p class="muted">Scan the event's QR code with your phone camera, or type the event code your group head gave you, to see which event it belongs to.</p>
+  <div class="card">
+    <form id="f">
+      <label for="code">Event code</label>
+      <input id="code" required maxlength="26" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DM26-7QK4">
+      <button id="scan" type="button" hidden>Scan QR code with the camera</button>
+      <button id="go" type="submit">Check event</button>
+    </form>
+    <video id="cam" playsinline hidden style="width:100%;border-radius:12px;margin-top:14px"></video>
+    <div id="msg" class="msg" role="status" hidden></div>
+    <dl id="out"></dl>
+  </div>
+  <div class="card" id="next" hidden>
+    <h2 style="margin-top:0">To check in</h2>
+    <p>Checking in and out is done in the SiSu app so that your hours are saved to your account:</p>
+    <ol>
+      <li>Open SiSu and sign in with your email and this event code.</li>
+      <li>Tap <b>Check in with event QR code</b> and scan the code (or type it).</li>
+      <li>Scan again when you leave. The time in between is sent for approval.</li>
+    </ol>
+    <p class="muted" id="area" hidden>This event only accepts check-ins close to its location, so allow location access in the app.</p>
+    <p><a id="store" href="#">Get SiSu on Google Play</a></p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="assets/portal.js"></script>
+<script>
+  const { $, cfg, call, show, rows, day } = Sisu;
+  const states = { live: 'Open now', upcoming: 'Not started yet', past: 'Ended', closed: 'Closed', onhold: 'On hold' };
+  $('store').href = 'https://play.google.com/store/apps/details?id=' + encodeURIComponent(cfg.androidPackage || '');
+  // QR codes made by the app hold "SISU:<event code>".
+  const clean = (v) => String(v || '').trim().replace(/^sisu:/i, '').slice(0, 20);
+  async function check() {
+    rows($('out'), []);
+    $('next').hidden = true;
+    const d = await call('publicEvent', { code: clean($('code').value) }, $('msg'), $('go'));
+    if (!d) return;
+    if (!d.found) return show($('msg'), 'err', 'No active SiSu event uses this code. Check the code with your group head.');
+    const e = d.event;
+    show($('msg'), 'ok', 'This is a SiSu event code.');
+    const time = [e.startTime, e.endTime].filter(Boolean).join(' – ');
+    rows($('out'), [['Event', e.name], ['Organization', e.orgName], ['Status', states[e.state] || e.state],
+      ['Dates', e.startDate === e.endDate ? day(e.startDate) : day(e.startDate) + ' – ' + day(e.endDate)], ['Time', time],
+      ['Place', e.location], ['Address', e.address], ['Event code', e.code]]);
+    $('area').hidden = !e.checkInArea;
+    $('next').hidden = false;
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); check(); });
+  const code = new URLSearchParams(location.search).get('code');
+  if (code) { $('code').value = clean(code); check(); }
+
+  // Camera scanning uses the browser's built-in barcode reader where there is one (Chrome on Android, Safari 17+).
+  // The picture never leaves the phone.
+  if ('BarcodeDetector' in window && navigator.mediaDevices) {
+    $('scan').hidden = false;
+    $('scan').addEventListener('click', async () => {
+      const video = $('cam');
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      } catch (_) {
+        return show($('msg'), 'err', 'The camera could not be opened. Type the event code instead.');
+      }
+      video.srcObject = stream;
+      video.hidden = false;
+      await video.play();
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const stop = () => { stream.getTracks().forEach((t) => t.stop()); video.hidden = true; };
+      const started = Date.now();
+      (async function look() {
+        if (Date.now() - started > 30000) return stop();
+        try {
+          const found = await detector.detect(video);
+          if (found.length) { stop(); $('code').value = clean(found[0].rawValue); return check(); }
+        } catch (_) { /* keep looking */ }
+        requestAnimationFrame(look);
+      })();
+    });
+  }
+</script>
+</body>
+</html>
