@@ -49,7 +49,7 @@ The portal reads the site key from the server, so nothing here needs editing.
 
 ## Updating the policy text
 
-The policy lives in `app/assets/about/terms.md`. After changing it run `portal/sync-terms.sh` and commit `portal/terms.md`.
+The super admin edits the policy in the app (Configuration → Terms & Privacy) and `privacy.html` shows that text. The built-in text, used when nothing is saved, lives in `app/assets/about/terms.md`; after changing it run `portal/sync-terms.sh` and commit `portal/terms.md`.
 
 ## What the server allows from the portal
 

@@ -1,7 +1,5 @@
 # Volunteer Hours App — Terms of Service & Privacy Policy
 
-*Draft — not yet finalized*
-
 Nov 24, 2026
 
 ## 1. About the App
