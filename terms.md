@@ -95,6 +95,8 @@ The Developer reserves the right to transfer ownership or operation of the App, 
 
 **Email and text messages:** if SiSu's email or text message (SMS) notifications are switched on and you choose them under My profile › Notification settings, your email address or mobile number and the notification text are passed to the email (SMTP) or SMS provider SiSu uses, only to deliver that message. You can switch each kind off at any time.
 
+**Push notifications:** if SiSu's push notifications are switched on and you allow notifications on your phone, the app sends the server a push address (a device token issued by Google Firebase Cloud Messaging) for each phone you are signed in on. It is stored encrypted, used only to deliver the notifications you chose under My profile › Notification settings, and deleted when you sign out, remove the app, delete your account, or have not used that phone for 90 days. The notification title and text pass through Google Firebase Cloud Messaging (and Apple's push service on iPhones) to reach your phone. You can switch push off at any time in Notification settings or in your phone's settings.
+
 **Bot protection:** when Google reCAPTCHA is switched on, signing in, registering, changing a password and the web portal's deletion form send device and usage signals to Google to tell people from automated abuse. Google's Privacy Policy and Terms of Service apply to that check.
 
 **Web portal:** the public SiSu web portal lets anyone confirm a certificate number or an event code. A certificate check shows what is printed on the certificate (volunteer name, organization, hours, dates), never an email address. The portal uses no cookies of its own.
