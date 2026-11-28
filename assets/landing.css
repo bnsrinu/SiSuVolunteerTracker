@@ -1,0 +1,30 @@
+/* Landing page (index.html) only. */
+.hero { background: linear-gradient(160deg, #0b5f5e 0%, #0e7c77 60%, #14a39a 100%); color: #fff; }
+.hero .in { max-width: 980px; margin: 0 auto; padding: 44px 20px 48px; display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+.hero .text { flex: 1 1 380px; }
+.hero img.logo { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.hero h1 { color: #fff; font-size: 38px; line-height: 1.15; margin: 18px 0 10px; }
+.hero p { font-size: 18px; margin: 0 0 20px; color: #e6fffb; max-width: 34em; }
+.hero .shot { flex: 0 1 250px; margin: 0 auto; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.pills li { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+main.wide { max-width: 980px; }
+main.wide section { margin-top: 44px; }
+main.wide h2 { font-size: 26px; margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0 0 6px; font-size: 16px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.cols .card { margin-top: 0; }
+.cols h3 { color: var(--teal-dark); font-size: 18px; margin: 0 0 8px; }
+.cols ul { margin: 0; padding-left: 20px; }
+.cols li { margin: 5px 0; }
+.shot { display: block; width: 100%; max-width: 250px; height: auto; border-radius: 26px; border: 6px solid #10201f; box-shadow: 0 10px 28px rgba(0, 0, 0, .22); background: #10201f; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 22px; margin-top: 20px; justify-items: center; }
+.shots figure { margin: 0; text-align: center; }
+.shots figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.steps li { counter-increment: step; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+.steps li::before { content: counter(step); display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; margin-bottom: 8px; }
+.steps b { display: block; color: var(--teal-dark); }
+.memory { text-align: center; font-style: italic; color: var(--muted); max-width: 40em; margin: 48px auto 0; }
+.credits { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
+@media (max-width: 620px) { .hero h1 { font-size: 30px; } .hero .in { padding-top: 30px; } }

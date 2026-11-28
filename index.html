@@ -4,20 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>SiSu Volunteer Tracker portal</title>
+<meta name="description" content="SiSu Volunteer Tracker: a free app for Android and iPhone that tracks volunteer hours, approvals, certificates and impact for every event an organization runs.">
+<title>SiSu Volunteer Tracker</title>
+<link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/landing.css">
 </head>
 <body>
-<main>
-  <h1>SiSu Volunteer Tracker</h1>
-  <p class="muted">Check a volunteer hours certificate or an event code, read the privacy policy, or ask for your account to be deleted. No sign-in is needed.</p>
-  <div id="notice" class="msg warn" hidden></div>
-  <div class="grid">
-    <a href="certificate.html"><b>Check a certificate</b>Confirm that a volunteer hours certificate was issued by SiSu.</a>
-    <a href="checkin.html"><b>Check an event code</b>See which event a QR code or event code belongs to.</a>
-    <a href="delete-account.html"><b>Delete my account</b>Ask for your SiSu account and personal data to be deleted.</a>
-    <a href="privacy.html"><b>Terms &amp; Privacy</b>What SiSu collects, keeps and deletes.</a>
+<div class="hero">
+  <div class="in">
+    <div class="text">
+      <img class="logo" src="assets/img/logo.png" alt="SiSu Volunteer Tracker logo" width="96" height="96">
+      <h1>Volunteer hours, without the paperwork</h1>
+      <p>SiSu Volunteer Tracker records volunteer hours, approvals and impact for every event your organization runs, from one app for volunteers and organizers.</p>
+      <ul class="pills">
+        <li>Free of charge</li>
+        <li>No ads</li>
+        <li>Android and iPhone</li>
+        <li>Works offline</li>
+      </ul>
+    </div>
+    <img class="shot" src="assets/img/welcome.jpg" alt="SiSu welcome screen with volunteer and organization sign-in" width="420" height="910">
   </div>
+</div>
+<main class="wide">
+  <div id="notice" class="msg warn" hidden></div>
+
+  <section>
+    <h2>What SiSu does</h2>
+    <p class="lead">One place for volunteers to log their time and for organizations to approve it, report on it and say thank you.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>For volunteers</h3>
+        <ul>
+          <li>Join an event with a code or QR, or find open events on the calendar</li>
+          <li>Check in and out, or add hours afterwards</li>
+          <li>See approved hours, goals, badges and streaks</li>
+          <li>Download certificates that anyone can verify</li>
+          <li>Parents can log hours for their children under one sign-in</li>
+          <li>Choose which notifications you get, by email, text or push</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>For organizations</h3>
+        <ul>
+          <li>Create events, groups and shifts; reuse them as templates</li>
+          <li>Approve or reject hours one by one or in bulk</li>
+          <li>Day, week and month calendar of everything you run</li>
+          <li>QR and location check-in, and a kiosk mode for a tablet at the door</li>
+          <li>Event chat, announcements and volunteer feedback</li>
+          <li>Reports, Excel exports and the value of your volunteers' time</li>
+          <li>Team roles with the permissions you choose</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Privacy and security</h3>
+        <ul>
+          <li>Personal data is stored encrypted and sent over HTTPS only</li>
+          <li>Two-step sign-in for team members; email codes for volunteers</li>
+          <li>Optional fingerprint or face unlock</li>
+          <li>No advertising and no tracking</li>
+          <li>Delete your account and data at any time, in the app or <a href="delete-account.html">on this site</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A look inside</h2>
+    <div class="shots">
+      <figure><img class="shot" loading="lazy" src="assets/img/volunteer.jpg" alt="Volunteer home screen with hours and goal" width="420" height="910"><figcaption>Volunteer home: hours and goal</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="assets/img/calendar.jpg" alt="Month calendar with colored events" width="420" height="910"><figcaption>Calendar of events</figcaption></figure>
+      <figure><img class="shot" loading="lazy" src="assets/img/dashboard.jpg" alt="Organization dashboard with events and pending hours" width="420" height="910"><figcaption>Organization dashboard</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Register your organization</b>Ask for access in the app. Once approved you get an account key for your team.</li>
+      <li><b>Create an event</b>Add the date, place, shifts and any questions or waiver. Share its code or QR.</li>
+      <li><b>Volunteers join and log hours</b>They sign in with their email and the event code, then check in or add hours.</li>
+      <li><b>Approve and recognize</b>Approve hours, issue certificates and see your impact in reports.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tools on this site</h2>
+    <p class="lead">No sign-in is needed.</p>
+    <div class="grid">
+      <a href="certificate.html"><b>Check a certificate</b>Confirm that a volunteer hours certificate was issued by SiSu.</a>
+      <a href="checkin.html"><b>Check an event code</b>See which event a QR code or event code belongs to.</a>
+      <a href="delete-account.html"><b>Delete my account</b>Ask for your SiSu account and personal data to be deleted.</a>
+      <a href="privacy.html"><b>Terms &amp; Privacy</b>What SiSu collects, keeps and deletes.</a>
+    </div>
+  </section>
+
+  <p class="memory">“Made in memory of my mother, who devoted her whole life helping others — her kindness and service live on through every hour logged.”</p>
+  <p class="credits">Designed and developed by Srinivas Bavirisetty and Kalyani Bavirisetty. Credits to Yogesh and Bhaavana.</p>
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
