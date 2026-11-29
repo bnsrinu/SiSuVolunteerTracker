@@ -7,7 +7,7 @@
 
   // Header and footer, so every page stays in step.
   const pages = [['index.html', 'Home'], ['certificate.html', 'Certificate check'], ['checkin.html', 'Event check'],
-    ['delete-account.html', 'Delete account'], ['privacy.html', 'Privacy']];
+    ['delete-account.html', 'Delete account'], ['help.html', 'Help'], ['privacy.html', 'Privacy']];
   const here = location.pathname.split('/').pop() || 'index.html';
   const el = (tag, props, kids) => {
     const n = Object.assign(document.createElement(tag), props || {});
@@ -21,7 +21,7 @@
     nav.append(a);
   });
   document.body.prepend(el('header', {}, [el('div', { className: 'in' }, [el('a', { className: 'brand', href: 'index.html', textContent: cfg.appName || 'SiSu' }), nav])]));
-  document.body.append(el('footer', {}, [cfg.appName || 'SiSu', ' · ', el('a', { href: 'privacy.html', textContent: 'Terms & Privacy' })]));
+  document.body.append(el('footer', {}, [cfg.appName || 'SiSu', ' · ', el('a', { href: 'help.html', textContent: 'Help' }), ' · ', el('a', { href: 'privacy.html', textContent: 'Terms & Privacy' })]));
 
   // text/plain keeps this a "simple" cross-origin request, so the browser sends no preflight.
   async function post(body) {

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Help for SiSu Volunteer Tracker: signing in, roles, events, logging and approving volunteer hours, certificates and your account.">
+<title>SiSu Volunteer Tracker help</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  details { border-top: 1px solid rgba(0,0,0,.1); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ul, details table { margin: 8px 0 4px; }
+  table.roles { border-collapse: collapse; width: 100%; }
+  table.roles th, table.roles td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid rgba(0,0,0,.08); }
+  table.roles th { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Help</h1>
+  <p class="muted">Short answers to common questions. The app has a fuller, searchable Help under Menu → Help once you are signed in.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Getting started</h2>
+    <details open>
+      <summary>What is SiSu Volunteer Tracker?</summary>
+      <p>SiSu lets organizations run volunteer events and record volunteer hours. Volunteers log their hours on the phone and the organization's team approves them. Organizations get dashboards, reports, Excel exports and certificates.</p>
+    </details>
+    <details>
+      <summary>How do I sign in as a volunteer?</summary>
+      <p>Open the app, choose <b>I'm a volunteer</b>, and enter your email and the event code your organization gave you. No password is needed; you may be asked for a code sent to your email.</p>
+    </details>
+    <details>
+      <summary>How do I sign in as part of an organization's team?</summary>
+      <p>Choose <b>Organization login</b> and enter the organization's account key, your email and your password. New team members get a temporary password from their organization admin or a manager and choose their own at first sign-in.</p>
+    </details>
+    <details>
+      <summary>How does an organization join?</summary>
+      <p>Choose <b>Register an organization</b> in the app, fill in the details and attach the registration document. The SiSu team reviews the request. Once it is approved, the contact person becomes the organization admin and receives the account key.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Roles</h2>
+    <table class="roles">
+      <tr><th>Organization admin</th><td>Full control of one organization: settings, team, certificates, approval rules and role permissions.</td></tr>
+      <tr><th>Manager</th><td>Manages events, the team and volunteers, and approves hours.</td></tr>
+      <tr><th>Event head</th><td>Runs the events assigned to them.</td></tr>
+      <tr><th>Group head</th><td>Manages the volunteers in their groups.</td></tr>
+      <tr><th>Volunteer</th><td>Joins events, checks in and logs hours.</td></tr>
+      <tr><th>System moderator</th><td>A member of the SiSu team who helps review organization requests. Not part of any organization.</td></tr>
+    </table>
+    <p class="muted">The organization admin can change what managers, event heads and group heads may do under Menu → Organization → Role permissions.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Events and hours</h2>
+    <details>
+      <summary>How do I join an event?</summary>
+      <p>Use the event code or QR code from your organization, or browse open events in the app's calendar and send a request to join. An organization admin or a manager approves requests where approval is needed.</p>
+    </details>
+    <details>
+      <summary>How do I log hours?</summary>
+      <p>Check in and out at the event (with the event QR code, where the organization uses it), or add hours by hand with the date and time. Your hours stay pending until someone on the organization's team approves them.</p>
+    </details>
+    <details>
+      <summary>Does the app work without internet?</summary>
+      <p>Yes. Hours you log offline are kept on the phone and sent when you are back online.</p>
+    </details>
+    <details>
+      <summary>What does an event code belong to?</summary>
+      <p>Type it on the <a href="checkin.html">event check</a> page to see the event and organization.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Certificates</h2>
+    <details>
+      <summary>How do I get a certificate of my hours?</summary>
+      <p>If your organization has switched on online certificates, open Menu → Certificates in the app and create a PDF of your approved hours.</p>
+    </details>
+    <details>
+      <summary>How can someone check that a certificate is real?</summary>
+      <p>Scan the QR code on the certificate, or type its number on the <a href="certificate.html">certificate check</a> page.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Your account</h2>
+    <details>
+      <summary>I forgot my password or my account is locked</summary>
+      <p>After 5 wrong passwords an account is locked. Ask your organization admin or a manager to unlock it or reset the password. Organization admins are unlocked by the SiSu team.</p>
+    </details>
+    <details>
+      <summary>How do I delete my account?</summary>
+      <p>In the app: My profile → Delete my account. Without the app: use the <a href="delete-account.html">delete account</a> page.</p>
+    </details>
+    <details>
+      <summary>How is my data protected?</summary>
+      <p>Data is sent over HTTPS and personal details are stored encrypted. See <a href="privacy.html">Terms &amp; Privacy</a>.</p>
+    </details>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="assets/portal.js"></script>
+</body>
+</html>

@@ -27,8 +27,8 @@ The App is provided free of charge. There are no subscription fees, no paid adve
 
 - An organization must apply through the App and be reviewed and approved by a Super Admin before it may operate within the App.
 - The Developer may reject, suspend, or revoke an organization's approval at any time, with or without stated cause.
-- Upon approval, the organization receives a unique join code to distribute to its volunteers. The organization owner is responsible for keeping this code confidential and may request that it be reset if compromised.
-- Organization owners, admins, and group managers are responsible for the accuracy of the events, groups, and role assignments they create within their organization.
+- Upon approval, the organization receives a unique join code to distribute to its volunteers. The organization admin is responsible for keeping this code confidential and may request that it be reset if compromised.
+- Organization admins, managers, event heads and group heads are responsible for the accuracy of the events, groups, and role assignments they create within their organization.
 
 ## 5. Acceptable Use
 
@@ -48,7 +48,7 @@ To operate the App, we collect and store: your name, email address, organization
 
 By using the App, you consent to this information being stored on third-party cloud infrastructure (such as Google Firebase) that may be located outside your country of residence, and to its use strictly for operating, securing, and improving the App.
 
-- Data visibility follows role-based access: volunteers see only their own hours; group managers see their group's data; organization admins see data for the events they manage; organization owners see all data within their organization; and the Developer and Super Admins may access data across the App as needed for approval, support, security, and legal compliance.
+- Data visibility follows role-based access: volunteers see only their own hours; group heads see their group's data; managers and event heads see data for the events they manage; organization admins see all data within their organization; and the Developer and Super Admins may access data across the App as needed for approval, support, security, and legal compliance.
 - An organization that enrolls volunteers is responsible for having any consent or notice required under applicable law to collect and share that volunteer's information through the App.
 - See the Privacy Policy (Section 11) for further detail on data handling.
 
@@ -103,7 +103,7 @@ The Developer reserves the right to transfer ownership or operation of the App, 
 
 **Retention:** data is retained for as long as the related account or organization remains active, or as needed to comply with legal obligations or resolve disputes.
 
-**Deleting your account:** you can delete your account in the App under My profile › Delete my account, or request it on the SiSu account deletion web page without the App. A volunteer account is deleted immediately. A team account (owner, admin, event head or group head) is deleted once the organization's owner or admin, or SiSu, approves the request, and automatically within 30 days if nobody acts. When an account is deleted, its name, email, phone, address, sign-ins, notifications and feedback are removed. Volunteer hours and approvals that organizations need for their records are kept, but anonymized as "Deleted volunteer" or "Deleted user", so they no longer identify you. Security logs keep only an anonymous reference. Certificates of volunteer hours are recorded with their number, hours and issue date so organizations can check them later; after deletion they show "Deleted volunteer".
+**Deleting your account:** you can delete your account in the App under My profile › Delete my account, or request it on the SiSu account deletion web page without the App. A volunteer account is deleted immediately. A team account (organization admin, manager, event head or group head) is deleted once the organization's owner or admin, or SiSu, approves the request, and automatically within 30 days if nobody acts. When an account is deleted, its name, email, phone, address, sign-ins, notifications and feedback are removed. Volunteer hours and approvals that organizations need for their records are kept, but anonymized as "Deleted volunteer" or "Deleted user", so they no longer identify you. Security logs keep only an anonymous reference. Certificates of volunteer hours are recorded with their number, hours and issue date so organizations can check them later; after deletion they show "Deleted volunteer".
 
 **Children's privacy:** the App is not directed at children under 13 as independent users; any volunteer under 18 must be enrolled with the appropriate consent described in Section 3.
 
