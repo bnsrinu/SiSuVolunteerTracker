@@ -97,6 +97,8 @@ The Developer reserves the right to transfer ownership or operation of the App, 
 
 **Bot protection:** when Google reCAPTCHA is switched on, signing in, registering, changing a password and the web portal's deletion form send device and usage signals to Google to tell people from automated abuse. Google's Privacy Policy and Terms of Service apply to that check.
 
+**Diagnostics and crash reports:** to find and fix problems, the app sends a report when it crashes or meets an error. A report holds the error and where in the app it happened, the time, the app version, the phone's operating system version and language, whether someone was signed in (not who), and a random number that stands for this installation of the app. It does not hold your name, email address, password or anything you typed, and email addresses and long numbers are removed from a report before it is sent. Reports are used only to keep the app working, are not shared with third parties, and are deleted after 90 days. Sending is switched on by default; you can switch it off at any time under Menu › About › Send diagnostics.
+
 **Web portal:** the public SiSu web portal lets anyone confirm a certificate number or an event code. A certificate check shows what is printed on the certificate (volunteer name, organization, hours, dates), never an email address. The portal uses no cookies of its own.
 
 **Who can see it:** access is restricted by role as described in Section 6. The Developer may access data as needed to operate, secure, support, or investigate misuse of the App.
