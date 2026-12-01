@@ -11,7 +11,7 @@ A small static website, separate from the app, that needs no sign-in:
 | `privacy.html` | Terms of Service & Privacy Policy, the same text as in the app. Give this link to Google Play and the App Store |
 
 It is plain HTML, CSS and JavaScript: no build step, no cookies, no tracking, no third-party code
-(Google reCAPTCHA is loaded only on the deletion form, and only when a super admin has switched it on).
+(Google reCAPTCHA is loaded only on the deletion form, and only when it has been switched on in the app's configuration).
 
 ## Deploy to GitHub Pages
 
@@ -33,7 +33,7 @@ It is plain HTML, CSS and JavaScript: no build step, no cookies, no tracking, no
 
 **Then, for both options**
 
-5. In the app, sign in as a super admin: **Menu → Configuration → Portal, support and maintenance → Web portal address**,
+5. In the app's configuration: **Menu → Configuration → Portal, support and maintenance → Web portal address**,
    and save the portal address.
 6. Open the portal and try: a certificate number, the event code `O1WD-2026` (test data), and the deletion form.
 7. Play Console → App content → Data safety: use `…/delete-account.html` as the account deletion link and
@@ -49,7 +49,7 @@ The portal reads the site key from the server, so nothing here needs editing.
 
 ## Updating the policy text
 
-The super admin edits the policy in the app (Configuration → Terms & Privacy) and `privacy.html` shows that text. The built-in text, used when nothing is saved, lives in `app/assets/about/terms.md`; after changing it run `portal/sync-terms.sh` and commit `portal/terms.md`.
+The policy is edited in the app (Configuration → Terms & Privacy) and `privacy.html` shows that text. The built-in text, used when nothing is saved, lives in `app/assets/about/terms.md`; after changing it run `portal/sync-terms.sh` and commit `portal/terms.md`.
 
 ## What the server allows from the portal
 

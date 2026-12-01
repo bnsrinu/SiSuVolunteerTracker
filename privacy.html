@@ -15,7 +15,7 @@
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
 <script>
-  // The policy is Markdown text (the one saved by the super admin, else terms.md, the app's built-in copy). It is turned into page elements here
+  // The policy is Markdown text (the one saved on the server, else terms.md, the app's built-in copy). It is turned into page elements here
   // without ever being inserted as HTML.
   function inline(parent, text) {
     text.split(/(\*\*[^*]+\*\*)/).forEach((part) => {
@@ -39,7 +39,7 @@
     });
     flush();
   }
-  // The text the super admin saved on the server; when there is none, or the server can't be reached, the copy published with this page.
+  // The text saved on the server; when there is none, or the server can't be reached, the copy published with this page.
   const builtIn = () => fetch('terms.md').then((r) => { if (!r.ok) throw new Error(); return r.text(); });
   Sisu.call('publicTerms', {}, document.createElement('div'))
     .then((d) => (d && typeof d.text === 'string' && d.text.trim() ? d.text : builtIn()), builtIn)

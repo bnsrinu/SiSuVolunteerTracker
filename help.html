@@ -15,6 +15,11 @@
   table.roles { border-collapse: collapse; width: 100%; }
   table.roles th, table.roles td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid rgba(0,0,0,.08); }
   table.roles th { white-space: nowrap; }
+  .role-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 12px 0 6px; justify-items: center; }
+  .role-shots figure { margin: 0; text-align: center; }
+  .role-shots img { display: block; width: 100%; max-width: 220px; height: auto; border-radius: 20px; border: 5px solid #10201f; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .role-shots figcaption { font-size: 13px; opacity: .75; margin-top: 8px; }
+  h3.role { margin: 22px 0 2px; }
 </style>
 </head>
 <body>
@@ -30,7 +35,8 @@
     </details>
     <details>
       <summary>How do I sign in as a volunteer?</summary>
-      <p>Open the app, choose <b>I'm a volunteer</b>, and enter your email and the event code your organization gave you. No password is needed; you may be asked for a code sent to your email.</p>
+      <p>Open the app, choose <b>I'm a volunteer</b>, and enter your email and the event code your organization gave you. You may be asked for a code sent to your email.</p>
+      <p>To sign in without an event code, choose a password under Menu → My profile → <b>Set a password</b>. Then pick <b>Password</b> on the sign-in screen and enter your email and password. The event code keeps working.</p>
     </details>
     <details>
       <summary>How do I sign in as part of an organization's team?</summary>
@@ -50,9 +56,49 @@
       <tr><th>Event head</th><td>Runs the events assigned to them.</td></tr>
       <tr><th>Group head</th><td>Manages the volunteers in their groups.</td></tr>
       <tr><th>Volunteer</th><td>Joins events, checks in and logs hours.</td></tr>
-      <tr><th>System moderator</th><td>A member of the SiSu team who helps review organization requests. Not part of any organization.</td></tr>
     </table>
     <p class="muted">The organization admin can change what managers, event heads and group heads may do under Menu → Organization → Role permissions.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">A look at each role</h2>
+    <p class="muted">Screens from the app with sample data. The organization and people shown are made up.</p>
+    <h3 class="role">Volunteer</h3>
+    <p>Sign in with your email and an event code or your password, log your hours, follow your badges and download certificates.</p>
+    <div class="role-shots">
+      <figure><img loading="lazy" src="assets/img/volunteer-signin.jpg" alt="Volunteer: Sign in with an event code or a password" width="420" height="910"><figcaption>Sign in with an event code or a password</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/volunteer.jpg" alt="Volunteer: Home: hours, badges and goal" width="420" height="910"><figcaption>Home: hours, badges and goal</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/volunteer-loghours.jpg" alt="Volunteer: Log hours with from and to times" width="420" height="910"><figcaption>Log hours with from and to times</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/volunteer-certificates.jpg" alt="Volunteer: Certificates" width="420" height="910"><figcaption>Certificates</figcaption></figure>
+    </div>
+    <h3 class="role">Group head</h3>
+    <p>Looks after the volunteers in their groups: approves their hours and helps with names and passwords.</p>
+    <div class="role-shots">
+      <figure><img loading="lazy" src="assets/img/grouphead-home.jpg" alt="Group head: Home: hours in my events" width="420" height="910"><figcaption>Home: hours in my events</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/grouphead-approvals.jpg" alt="Group head: Approve or deny hours" width="420" height="910"><figcaption>Approve or deny hours</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/grouphead-people.jpg" alt="Group head: Names and passwords of my volunteers" width="420" height="910"><figcaption>Names and passwords of my volunteers</figcaption></figure>
+    </div>
+    <h3 class="role">Event head</h3>
+    <p>Runs the events assigned to them: groups, check-ins, shifts and approvals.</p>
+    <div class="role-shots">
+      <figure><img loading="lazy" src="assets/img/eventhead-home.jpg" alt="Event head: Home: my events" width="420" height="910"><figcaption>Home: my events</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/eventhead-event.jpg" alt="Event head: An event with its groups" width="420" height="910"><figcaption>An event with its groups</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/eventhead-approvals.jpg" alt="Event head: Hours waiting for approval" width="420" height="910"><figcaption>Hours waiting for approval</figcaption></figure>
+    </div>
+    <h3 class="role">Manager</h3>
+    <p>Creates and manages events, the team and volunteers, and approves hours.</p>
+    <div class="role-shots">
+      <figure><img loading="lazy" src="assets/img/manager-events.jpg" alt="Manager: Events" width="420" height="910"><figcaption>Events</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/manager-event.jpg" alt="Manager: Event tools" width="420" height="910"><figcaption>Event tools</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/calendar.jpg" alt="Manager: Calendar" width="420" height="910"><figcaption>Calendar</figcaption></figure>
+    </div>
+    <h3 class="role">Organization admin</h3>
+    <p>Full control of the organization: dashboard, team and roles, reports and settings.</p>
+    <div class="role-shots">
+      <figure><img loading="lazy" src="assets/img/dashboard.jpg" alt="Organization admin: Dashboard" width="420" height="910"><figcaption>Dashboard</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/admin-team.jpg" alt="Organization admin: Team and roles" width="420" height="910"><figcaption>Team and roles</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/admin-people.jpg" alt="Organization admin: Names and passwords" width="420" height="910"><figcaption>Names and passwords</figcaption></figure>
+    </div>
   </div>
 
   <div class="card">
@@ -90,6 +136,10 @@
       <p>If your organization has switched on online certificates, open Menu → Certificates in the app and create a PDF of your approved hours.</p>
     </details>
     <details>
+      <summary>Can our organization's logo or banner be on the certificate?</summary>
+      <p>The organization's round logo is always printed. Where SiSu has included it for your organization, the organization admin can also upload a wide logo or banner (PNG or JPEG, 2 to 8 times as wide as high) under Organization settings → Certificate banner. It is printed at the top centre of the certificate.</p>
+    </details>
+    <details>
       <summary>How can someone check that a certificate is real?</summary>
       <p>Scan the QR code on the certificate, or type its number on the <a href="certificate.html">certificate check</a> page.</p>
     </details>
@@ -99,7 +149,12 @@
     <h2 style="margin-top:0">Your account</h2>
     <details>
       <summary>I forgot my password or my account is locked</summary>
-      <p>After 5 wrong passwords an account is locked. Ask your organization admin or a manager to unlock it or reset the password. Organization admins are unlocked by the SiSu team.</p>
+      <p>After 5 wrong passwords an account is locked. Ask someone above you in your organization to unlock it or reset the password: they open Menu → Names and passwords and give you a temporary password, which you replace at the next sign-in. Organization admins are unlocked by the SiSu team. Volunteers can also sign in with an event code and set a new password in My profile.</p>
+    </details>
+    <details>
+      <summary>How do I change my name or the name shown in the app?</summary>
+      <p>In My profile you can enter a <b>display name</b> (nickname); it is shown beside the SiSu logo after you sign in. Without one, your first and last name are shown.</p>
+      <p>Your first, middle and last name cannot be changed by you once saved, because they appear on hours and certificates. Someone above you corrects them: a group head, event head, manager or organization admin for a volunteer; an event head, manager or organization admin for a group head; and so on.</p>
     </details>
     <details>
       <summary>How do I delete my account?</summary>

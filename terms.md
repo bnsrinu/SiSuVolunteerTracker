@@ -25,7 +25,7 @@ The App is provided free of charge. There are no subscription fees, no paid adve
 
 ## 4. Organization Registration & Approval
 
-- An organization must apply through the App and be reviewed and approved by a Super Admin before it may operate within the App.
+- An organization must apply through the App and be reviewed and approved by the SiSu team before it may operate within the App.
 - The Developer may reject, suspend, or revoke an organization's approval at any time, with or without stated cause.
 - Upon approval, the organization receives a unique join code to distribute to its volunteers. The organization admin is responsible for keeping this code confidential and may request that it be reset if compromised.
 - Organization admins, managers, event heads and group heads are responsible for the accuracy of the events, groups, and role assignments they create within their organization.
@@ -48,13 +48,13 @@ To operate the App, we collect and store: your name, email address, organization
 
 By using the App, you consent to this information being stored on third-party cloud infrastructure (such as Google Firebase) that may be located outside your country of residence, and to its use strictly for operating, securing, and improving the App.
 
-- Data visibility follows role-based access: volunteers see only their own hours; group heads see their group's data; managers and event heads see data for the events they manage; organization admins see all data within their organization; and the Developer and Super Admins may access data across the App as needed for approval, support, security, and legal compliance.
+- Data visibility follows role-based access: volunteers see only their own hours; group heads see their group's data; managers and event heads see data for the events they manage; organization admins see all data within their organization; and the Developer and the SiSu team may access data across the App as needed for approval, support, security, and legal compliance.
 - An organization that enrolls volunteers is responsible for having any consent or notice required under applicable law to collect and share that volunteer's information through the App.
 - See the Privacy Policy (Section 11) for further detail on data handling.
 
 ## 7. Suspension & Termination
 
-The Developer and Super Admins reserve the right to suspend or terminate, without prior notice, any individual account or organization that:
+The Developer and the SiSu team reserve the right to suspend or terminate, without prior notice, any individual account or organization that:
 
 - Provides false, misleading, or fraudulent information;
 - Violates the Acceptable Use provisions in Section 5;

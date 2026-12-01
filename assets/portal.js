@@ -29,7 +29,7 @@
     return r.json();
   }
 
-  // Settings a super admin manages in the app (reCAPTCHA site key, maintenance notice). Loaded once per page.
+  // Settings managed in the app (reCAPTCHA site key, maintenance notice). Loaded once per page.
   let settings = null;
   async function publicConfig() {
     if (!settings) {
@@ -41,7 +41,7 @@
     return settings;
   }
 
-  // Google reCAPTCHA v3, loaded only when a super admin has switched it on.
+  // Google reCAPTCHA v3, loaded only when it is switched on in the app's configuration.
   let captchaReady = null;
   function loadCaptcha(siteKey) {
     captchaReady = captchaReady || new Promise((resolve, reject) => {
