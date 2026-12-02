@@ -24,7 +24,7 @@
         <label><input type="radio" name="kind" value="volunteer" checked> Volunteer</label>
         <label><input type="radio" name="kind" value="team"> Team member / organization admin</label>
       </div>
-      <label for="key" id="keyLabel">An event code you joined (e.g. DM26-7QK4)</label>
+      <label for="key" id="keyLabel">An event code you joined (e.g. DM26-7QK4X2)</label>
       <input id="key" required maxlength="40" autocomplete="off" spellcheck="false">
       <label for="reason">Reason (optional)</label>
       <textarea id="reason" rows="3" maxlength="500"></textarea>
@@ -42,7 +42,7 @@
   publicConfig();   // loads the reCAPTCHA setting early
   const team = () => document.querySelector('input[name=kind]:checked').value === 'team';
   document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', () => {
-    $('keyLabel').textContent = team() ? 'Your organization account key (e.g. K7QM-4XPT)' : 'An event code you joined (e.g. DM26-7QK4)';
+    $('keyLabel').textContent = team() ? 'Your organization account key (e.g. K7QM-4XPT)' : 'An event code you joined (e.g. DM26-7QK4X2)';
   }));
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault();
