@@ -9,6 +9,7 @@ A small static website, separate from the app, that needs no sign-in:
 | `checkin.html` | Shows which event a QR code or event code belongs to (`?code=...`), with a camera scanner where the browser has one |
 | `delete-account.html` | Account deletion request. Give this link to Google Play (Data safety → account deletion) |
 | `privacy.html` | Terms of Service & Privacy Policy, the same text as in the app. Give this link to Google Play and the App Store |
+| `app/` | The website version of the app (sign-in needed). Built from the app's code with `flutter build web --base-href /SiSuVolunteerTracker/app/` and copied here; it is not kept in the source repository's `portal/` folder |
 
 It is plain HTML, CSS and JavaScript: no build step, no cookies, no tracking, no third-party code
 (Google reCAPTCHA is loaded only on the deletion form, and only when it has been switched on in the app's configuration).

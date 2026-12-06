@@ -1,0 +1,35 @@
+{
+    "name": "SiSu Volunteer Tracker",
+    "short_name": "SiSu",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0F7B72",
+    "theme_color": "#0F7B72",
+    "description": "Volunteer hours, approvals and certificates.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

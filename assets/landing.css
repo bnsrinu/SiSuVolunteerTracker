@@ -1,7 +1,7 @@
 /* =====================================================================================================================
    FILE: portal/assets/landing.css
    PURPOSE: extra styles of the landing page, on top of style.css.
-   .hero    the teal band on top with logo, title and a phone screenshot.  .pills  the feature labels in it.
+   .hero    the teal band on top with logo, title and a phone screenshot.  .pills  the feature labels in it.  a.signin  the button to the web app.
    .cols    the feature cards.  .shot / .shots  phone screenshots with captions.
    .steps   the numbered "how to start" list (the numbers come from a CSS counter).
    .memory, .credits  the dedication and credits at the bottom.
@@ -16,6 +16,8 @@
 .hero .shot { flex: 0 1 250px; margin: 0 auto; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .pills li { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.hero a.signin { display: inline-block; margin-top: 20px; padding: 12px 22px; border-radius: 12px; background: #fff; color: #0b5f5e; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.hero a.signin:hover { background: #e6f5f3; }
 main.wide { max-width: 980px; }
 main.wide section { margin-top: 44px; }
 main.wide h2 { font-size: 26px; margin: 0 0 4px; }
