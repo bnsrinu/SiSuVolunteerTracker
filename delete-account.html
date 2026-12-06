@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="en">
+<!-- FILE: portal/delete-account.html. Public page required by Google Play: ask for an account and its data to -->
+<!-- be deleted without installing the app. It sends action deletionRequest; nothing is deleted by this page -->
+<!-- itself. The server answers the same way whether or not the email and the event code or account key -->
+<!-- match an account, so the page cannot be used to find out who has an account; it also limits how many -->
+<!-- requests one network may send per hour. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +41,9 @@
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
+<!-- Page code. team(): true when "team account" is chosen, which changes the label of the second field -->
+<!-- (account key instead of event code). On submit the request is sent, with a reCAPTCHA token when that -->
+<!-- is switched on, and the server's answer is shown. -->
 <script>
   const { $, cfg, call, show, publicConfig } = Sisu;
   $('pkg').textContent = cfg.androidPackage || '';

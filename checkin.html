@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en">
+<!-- FILE: portal/checkin.html. Public page: check that an event code belongs to a SiSu event and see the -->
+<!-- event's name, organization, dates and place (action publicEvent). Checking in itself is done in the app. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +16,7 @@
   <div class="card">
     <form id="f">
       <label for="code">Event code</label>
-      <input id="code" required maxlength="26" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DM26-7QK4">
+      <input id="code" required maxlength="26" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DM26-7QK4X2">
       <button id="scan" type="button" hidden>Scan QR code with the camera</button>
       <button id="go" type="submit">Check event</button>
     </form>
@@ -36,6 +38,10 @@
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
+<!-- Page code. states: the wording for each event state. clean(v): removes the "SISU:" prefix of a QR code -->
+<!-- and cuts the code to 20 characters. check(): asks the server and shows the event. A link with ?code=... -->
+<!-- checks at once. The "Scan" button appears only where the browser can read QR codes itself; the camera -->
+<!-- is stopped as soon as a code is found or after 30 seconds. -->
 <script>
   const { $, cfg, call, show, rows, day } = Sisu;
   const states = { live: 'Open now', upcoming: 'Not started yet', past: 'Ended', closed: 'Closed', onhold: 'On hold' };

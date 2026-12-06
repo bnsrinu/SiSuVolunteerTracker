@@ -1,19 +1,30 @@
+// =====================================================================================================================
+// FILE: portal/assets/portal.js
+// PURPOSE: code shared by all public web pages: header and footer, the call to the server, reCAPTCHA,
+//   and small helpers. Loaded after config.js; offers its functions to the pages as window.Sisu.
+// SECURITY NOTES: the pages hold no sign-in and no key. They can call only the server's public actions,
+//   which are rate-limited on the server like every other request.
+// =====================================================================================================================
 // Shared code for the SiSu web portal. No cookies, no tracking, no data stored in the browser.
 // Everything the server returns is written with textContent, never as HTML.
 (function () {
   'use strict';
+  // cfg: the settings from config.js. $(id): shorthand to find an element.
   const cfg = window.SISU_PORTAL || {};
   const $ = (id) => document.getElementById(id);
 
   // Header and footer, so every page stays in step.
+  // pages: file name and label of each page. here: the page now open.
   const pages = [['index.html', 'Home'], ['certificate.html', 'Certificate check'], ['checkin.html', 'Event check'],
     ['delete-account.html', 'Delete account'], ['help.html', 'Help'], ['privacy.html', 'Privacy']];
   const here = location.pathname.split('/').pop() || 'index.html';
+  // el(tag, props, kids): creates an element with properties and children (never from an HTML string).
   const el = (tag, props, kids) => {
     const n = Object.assign(document.createElement(tag), props || {});
     (kids || []).forEach((k) => n.append(k));
     return n;
   };
+  // nav: links to all pages except Home; the current one is marked for screen readers.
   const nav = el('nav', { ariaLabel: 'Portal pages' });
   pages.slice(1).forEach(([href, label]) => {
     const a = el('a', { href, textContent: label });
@@ -24,12 +35,14 @@
   document.body.append(el('footer', {}, [cfg.appName || 'SiSu', ' · ', el('a', { href: 'help.html', textContent: 'Help' }), ' · ', el('a', { href: 'privacy.html', textContent: 'Terms & Privacy' })]));
 
   // text/plain keeps this a "simple" cross-origin request, so the browser sends no preflight.
+  // post(body): sends one request to the server and returns the parsed answer. No referrer is sent.
   async function post(body) {
     const r = await fetch(cfg.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), referrerPolicy: 'no-referrer' });
     return r.json();
   }
 
   // Settings managed in the app (reCAPTCHA site key, maintenance notice). Loaded once per page.
+  // settings: the public configuration once loaded (null before).
   let settings = null;
   async function publicConfig() {
     if (!settings) {
@@ -42,6 +55,7 @@
   }
 
   // Google reCAPTCHA v3, loaded only when it is switched on in the app's configuration.
+  // captchaReady: the promise of the loading reCAPTCHA script, so it is loaded once only.
   let captchaReady = null;
   function loadCaptcha(siteKey) {
     captchaReady = captchaReady || new Promise((resolve, reject) => {
@@ -52,6 +66,8 @@
     });
     return captchaReady;
   }
+  // captchaFields(action): the reCAPTCHA token to add to a request, or nothing when it is off or fails
+  // (the server then decides, by its own mode, whether to accept the request).
   async function captchaFields(action) {
     const rc = (await publicConfig()).recaptcha || {};
     if (!rc.mode || rc.mode === 'off' || !rc.siteKeyWeb) return {};
@@ -61,6 +77,7 @@
     } catch (_) { return {}; }
   }
 
+  // show(box, kind, text): shows a message; kind is the CSS class, for example 'err'.
   function show(box, kind, text) {
     box.className = 'msg ' + kind;
     box.textContent = text;
@@ -68,6 +85,7 @@
   }
 
   // Calls one public action and returns its data, or shows the error in `box` and returns null.
+  // Only the deletion request carries a reCAPTCHA token.
   async function call(action, fields, box, button) {
     if (button) button.disabled = true;
     box.hidden = true;
@@ -89,11 +107,14 @@
     pairs.forEach(([k, v]) => { if (v !== '' && v != null) dl.append(el('dt', { textContent: k }), el('dd', { textContent: String(v) })); });
   }
 
+  // day(iso): a date for display in the visitor's own language. A plain date gets noon as time, so
+  // that the time zone cannot shift it to the day before.
   const day = (iso) => {
     if (!iso) return '';
     const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + 'T12:00:00' : iso);
     return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
   };
 
+  // What the pages may use.
   window.Sisu = { $, cfg, call, show, rows, day, publicConfig };
 })();

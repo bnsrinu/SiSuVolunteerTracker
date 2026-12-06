@@ -1,3 +1,11 @@
+/* =====================================================================================================================
+   FILE: portal/assets/landing.css
+   PURPOSE: extra styles of the landing page, on top of style.css.
+   .hero    the teal band on top with logo, title and a phone screenshot.  .pills  the feature labels in it.
+   .cols    the feature cards.  .shot / .shots  phone screenshots with captions.
+   .steps   the numbered "how to start" list (the numbers come from a CSS counter).
+   .memory, .credits  the dedication and credits at the bottom.
+   ===================================================================================================================== */
 /* Landing page (index.html) only. */
 .hero { background: linear-gradient(160deg, #0b5f5e 0%, #0e7c77 60%, #14a39a 100%); color: #fff; }
 .hero .in { max-width: 980px; margin: 0 auto; padding: 44px 20px 48px; display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }

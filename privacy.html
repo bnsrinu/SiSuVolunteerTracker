@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<!-- FILE: portal/privacy.html. Terms of Service and Privacy Policy, the same text the app shows. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +15,10 @@
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
+<!-- Page code. inline(parent, text): adds text to an element, turning **bold** into bold and dropping other -->
+<!-- marks. render(md): turns headings, lists and paragraphs of the Markdown text into page elements. -->
+<!-- The text comes from the server (action publicTerms); if none is saved there, or the server cannot be -->
+<!-- reached, the file terms.md published with the page is used. -->
 <script>
   // The policy is Markdown text (the one saved on the server, else terms.md, the app's built-in copy). It is turned into page elements here
   // without ever being inserted as HTML.

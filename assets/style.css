@@ -1,3 +1,16 @@
+/* =====================================================================================================================
+   FILE: portal/assets/style.css
+   PURPOSE: the look shared by all public web pages. No external fonts or files are loaded, so a visit
+     contacts no third party.
+   :root        the colours, used below as var(--name): teal = brand, ink = text, muted = secondary
+                text, bg = page background, red = destructive actions.
+   header, nav  the dark bar on top with the page links (built by portal.js).
+   .card        a white rounded box.  .grid  the tiles on a page that link to other pages.
+   label, input, textarea, button   form elements; a visible focus ring for keyboard users.
+   .msg with .ok / .err / .warn     the result message under a form (green, red, yellow).
+   dl, dt, dd   the label / value rows of a result.
+   @media       narrow screens: links wrap and label / value rows stack.
+   ===================================================================================================================== */
 :root { --teal: #0e7c77; --teal-dark: #0b5f5e; --ink: #1f2937; --muted: #6b7280; --bg: #f4f7f7; --red: #b91c1c; --line: #cbd5e1; }
 * { box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.5; }

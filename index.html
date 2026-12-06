@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<!-- FILE: portal/index.html. The landing page: what SiSu is, its features, screenshots and how to start. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -106,6 +107,7 @@
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
+<!-- Shows the maintenance notice when the super admin has switched maintenance on in the app. -->
 <script>
   Sisu.publicConfig().then((c) => { if (c.maintenance) Sisu.show(Sisu.$('notice'), 'warn', c.maintenanceMessage || 'SiSu is being updated.'); });
 </script>

@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en">
+<!-- FILE: portal/certificate.html. Public page: anyone can check that a certificate number was really issued -->
+<!-- by SiSu. It calls the public action publicCertificate, which returns only what is printed on the certificate. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +26,9 @@
 </main>
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
+<!-- Page code. check(): asks the server about the number typed and shows the certificate's details, or -->
+<!-- "not found". A link with ?no=... (the QR code on a certificate) fills the number in and checks at once; -->
+<!-- the number is cut to 40 characters before use. -->
 <script>
   const { $, call, show, rows, day } = Sisu;
   async function check() {
