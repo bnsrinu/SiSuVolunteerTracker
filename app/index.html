@@ -17,6 +17,9 @@
   <base href="/SiSuVolunteerTracker/app/">
 
   <meta charset="UTF-8">
+  <!-- Content-Security-Policy: only this site, the SiSu server (Supabase), Flutter's CanvasKit and fonts from Google
+       and Google reCAPTCHA. Build with "flutter build web --csp" so the app needs no eval. localhost is for local testing. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com/flutter-canvaskit/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://www.gstatic.com https://fonts.gstatic.com https://www.google.com/recaptcha/ http://localhost:* http://127.0.0.1:*; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="SiSu Volunteer Tracker: volunteer hours, approvals and certificates for organizations and volunteers.">
 
@@ -46,22 +49,7 @@
   <!-- reCAPTCHA for the website app. sisuCaptcha(siteKey, action) gives the token for one action (sign-in,
        registration, password change); the script from Google is loaded on first use only, so nothing is
        loaded while the super admin has reCAPTCHA switched off. Called from lib/webstore_web.dart. -->
-  <script>
-    (function () {
-      var ready = null;
-      window.sisuCaptcha = function (siteKey, action) {
-        ready = ready || new Promise(function (resolve, reject) {
-          var s = document.createElement('script');
-          s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey);
-          s.async = true;
-          s.onload = function () { window.grecaptcha.ready(resolve); };
-          s.onerror = reject;
-          document.head.appendChild(s);
-        });
-        return ready.then(function () { return window.grecaptcha.execute(siteKey, { action: action }); });
-      };
-    })();
-  </script>
+  <script src="captcha.js"></script>
 </head>
 <body>
   <!--
