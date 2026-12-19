@@ -47,4 +47,8 @@ dt { color: var(--muted); }
 dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 30px; }
 footer a { color: var(--muted); }
+.cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 640px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 4px 24px rgba(0, 0, 0, .25); z-index: 10; }
+.cookie p { margin: 6px 0 0; font-size: 14px; }
+.cookie-buttons { display: flex; gap: 12px; }
+.cookie-buttons button { margin-top: 12px; }
 @media (max-width: 520px) { header nav a { margin-left: 0; margin-right: 14px; } dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }

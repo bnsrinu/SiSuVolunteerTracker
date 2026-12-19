@@ -9,7 +9,7 @@ A small static website, separate from the app, that needs no sign-in:
 | `checkin.html` | Shows which event a QR code or event code belongs to (`?code=...`), with a camera scanner where the browser has one |
 | `delete-account.html` | Account deletion request. Give this link to Google Play (Data safety → account deletion) |
 | `privacy.html` | Terms of Service & Privacy Policy, the same text as in the app. Give this link to Google Play and the App Store |
-| `app/` | The website version of the app (sign-in needed). Built from the app's code with `flutter build web --base-href /SiSuVolunteerTracker/app/` and copied here; it is not kept in the source repository's `portal/` folder |
+| `app/` | The website version of the app (sign-in needed). Built from the app's code with `flutter build web --csp --base-href /SiSuVolunteerTracker/app/` (`--csp`: needed by the Content-Security-Policy in `app/web/index.html`) and copied here; it is not kept in the source repository's `portal/` folder |
 
 It is plain HTML, CSS and JavaScript: no build step, no cookies, no tracking, no third-party code
 (Google reCAPTCHA is loaded only on the deletion form, and only when it has been switched on in the app's configuration).
@@ -18,7 +18,7 @@ It is plain HTML, CSS and JavaScript: no build step, no cookies, no tracking, no
 
 **Option A: from this repository (automatic)**
 
-1. Edit `portal/config.js` and set `apiUrl` to your server, e.g. `https://<project-ref>.supabase.co/functions/v1/sisu-api`.
+1. Edit `portal/config.js` and set `apiUrl` to the address of your SiSu server.
 2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Push to `main`. The workflow `.github/workflows/portal-pages.yml` publishes the `portal/` folder.
    You can also run it by hand: **Actions → Portal (GitHub Pages) → Run workflow**.
@@ -70,4 +70,4 @@ listed fields, and counts them against the strict sign-in rate limit per network
 cd portal && python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. Point `config.js` at a local API (`backend/postgres/api/server.js`) to test without Supabase.
+Open <http://localhost:8000>. Point `config.js` at a local API (`backend/postgres/api/server.js`) to test without the cloud server.

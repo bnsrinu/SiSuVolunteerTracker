@@ -5,7 +5,9 @@
 // SECURITY NOTES: the pages hold no sign-in and no key. They can call only the server's public actions,
 //   which are rate-limited on the server like every other request.
 // =====================================================================================================================
-// Shared code for the SiSu web portal. No cookies, no tracking, no data stored in the browser.
+// Shared code for the SiSu web portal. No cookies of its own and no tracking. The only thing kept in the browser is
+// the visitor's cookie choice (localStorage 'sisuCookieChoice'); Google reCAPTCHA, which may set Google cookies, is
+// loaded only after "Accept all" or after the visitor allows it for one form.
 // Everything the server returns is written with textContent, never as HTML.
 (function () {
   'use strict';
@@ -32,7 +34,33 @@
     nav.append(a);
   });
   document.body.prepend(el('header', {}, [el('div', { className: 'in' }, [el('a', { className: 'brand', href: 'index.html', textContent: cfg.appName || 'SiSu' }), nav])]));
-  document.body.append(el('footer', {}, [cfg.appName || 'SiSu', ' · ', el('a', { href: 'help.html', textContent: 'Help' }), ' · ', el('a', { href: 'privacy.html', textContent: 'Terms & Privacy' })]));
+  const cookieLink = el('a', { href: '#', textContent: 'Cookie settings' });
+  document.body.append(el('footer', {}, [cfg.appName || 'SiSu', ' · ', el('a', { href: 'help.html', textContent: 'Help' }), ' · ', el('a', { href: 'privacy.html', textContent: 'Terms & Privacy' }), ' · ', cookieLink]));
+
+  // Cookie choice, EU style: "Reject optional" and "Accept all" are equal buttons, nothing optional runs before
+  // a choice, and the choice can be changed from the footer at any time. Stored as {choice, at}.
+  const CHOICE_KEY = 'sisuCookieChoice';
+  function cookieChoice() {
+    try { return (JSON.parse(localStorage.getItem(CHOICE_KEY) || '{}').choice) || ''; } catch (_) { return ''; }
+  }
+  function cookieBanner() {
+    if ($('cookie-banner')) return;
+    const save = (choice) => () => {
+      try { localStorage.setItem(CHOICE_KEY, JSON.stringify({ choice, at: new Date().toISOString() })); } catch (_) {}
+      box.remove();
+    };
+    const box = el('section', { id: 'cookie-banner', className: 'cookie', ariaLabel: 'Cookie choice' }, [
+      el('b', { textContent: 'Cookies and browser storage' }),
+      el('p', { textContent: 'SiSu uses no advertising or tracking cookies. With your consent, forms such as account deletion use Google reCAPTCHA to stop automated abuse, which may set Google cookies. If you reject it, you are asked again before a form needs it. ' }, [el('a', { href: 'privacy.html#cookies', textContent: 'Cookie Policy' })]),
+      el('div', { className: 'cookie-buttons' }, [
+        el('button', { type: 'button', textContent: 'Reject optional', onclick: save('necessary') }),
+        el('button', { type: 'button', textContent: 'Accept all', onclick: save('all') }),
+      ]),
+    ]);
+    document.body.append(box);
+  }
+  cookieLink.addEventListener('click', (e) => { e.preventDefault(); cookieBanner(); });
+  if (!cookieChoice()) cookieBanner();
 
   // text/plain keeps this a "simple" cross-origin request, so the browser sends no preflight.
   // post(body): sends one request to the server and returns the parsed answer. No referrer is sent.
@@ -71,6 +99,8 @@
   async function captchaFields(action) {
     const rc = (await publicConfig()).recaptcha || {};
     if (!rc.mode || rc.mode === 'off' || !rc.siteKeyWeb) return {};
+    // After "Reject optional", Google's script is loaded only when the visitor allows it for this form.
+    if (cookieChoice() !== 'all' && !window.confirm('This form uses Google reCAPTCHA to stop automated abuse. It may set Google cookies in this browser. Allow it this time?')) return {};
     try {
       await loadCaptcha(rc.siteKeyWeb);
       return { captcha: await window.grecaptcha.execute(rc.siteKeyWeb, { action }), captchaKey: rc.siteKeyWeb };

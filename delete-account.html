@@ -7,6 +7,7 @@
 <!-- requests one network may send per hour. -->
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Delete your SiSu account</title>
@@ -42,16 +43,17 @@
 <script src="config.js"></script>
 <script src="assets/portal.js"></script>
 <!-- Page code. team(): true when "team account" is chosen, which changes the label of the second field -->
-<!-- (account key instead of event code). On submit the request is sent, with a reCAPTCHA token when that -->
+<!-- (account key instead of event code); renderKind() keeps that label in step after a change or a reset. On submit the request is sent, with a reCAPTCHA token when that -->
 <!-- is switched on, and the server's answer is shown. -->
 <script>
   const { $, cfg, call, show, publicConfig } = Sisu;
   $('pkg').textContent = cfg.androidPackage || '';
   publicConfig();   // loads the reCAPTCHA setting early
   const team = () => document.querySelector('input[name=kind]:checked').value === 'team';
-  document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', () => {
+  const renderKind = () => {
     $('keyLabel').textContent = team() ? 'Your organization account key (e.g. K7QM-4XPT)' : 'An event code you joined (e.g. DM26-7QK4X2)';
-  }));
+  };
+  document.querySelectorAll('input[name=kind]').forEach((r) => r.addEventListener('change', renderKind));
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = { email: $('email').value.trim(), reason: $('reason').value.trim() };
@@ -60,6 +62,7 @@
     if (!d) return;
     show($('msg'), 'ok', d.message);
     $('f').reset();
+    renderKind();
   });
 </script>
 </body>

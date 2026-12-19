@@ -3,6 +3,7 @@
 <!-- FILE: portal/privacy.html. Terms of Service and Privacy Policy, the same text the app shows. -->
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>SiSu Terms of Service &amp; Privacy Policy</title>
@@ -49,6 +50,11 @@
   Sisu.call('publicTerms', {}, document.createElement('div'))
     .then((d) => (d && typeof d.text === 'string' && d.text.trim() ? d.text : builtIn()), builtIn)
     .then(render)
+    .then(() => {
+      // The Cookie Policy heading gets id "cookies", so the cookie banner can link to it.
+      const h = [...Sisu.$('doc').querySelectorAll('h2')].find((n) => /cookie/i.test(n.textContent));
+      if (h) { h.id = 'cookies'; if (location.hash === '#cookies') h.scrollIntoView(); }
+    })
     .catch(() => { Sisu.$('doc').textContent = 'The policy could not be loaded. Please try again.'; });
 </script>
 </body>
