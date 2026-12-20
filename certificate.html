@@ -31,7 +31,7 @@
 <!-- "not found". A link with ?no=... (the QR code on a certificate) fills the number in and checks at once; -->
 <!-- the number is cut to 40 characters before use. -->
 <script>
-  const { $, call, show, rows, day } = Sisu;
+  const { $, call, show, rows, day, t } = Sisu;
   async function check() {
     rows($('out'), []);
     const d = await call('publicCertificate', { certificateNo: $('no').value.trim() }, $('msg'), $('go'));
@@ -40,7 +40,7 @@
     const c = d.certificate;
     show($('msg'), 'ok', 'This certificate was issued by SiSu.');
     rows($('out'), [['Certificate number', c.certificateNo], ['Volunteer', c.volunteerName], ['Organization', c.orgName],
-      ['Approved hours', c.totalHours], ['Period', c.allHours ? 'All approved hours up to ' + day(c.to) : day(c.from) + ' – ' + day(c.to)],
+      ['Approved hours', c.totalHours], ['Period', c.allHours ? t('All approved hours up to') + ' ' + day(c.to) : day(c.from) + ' – ' + day(c.to)],
       ['Entries', c.entries], ['Events', c.events], ['Signed by', [c.signerName, c.signerTitle].filter(Boolean).join(', ')], ['Issued', day(c.issuedAt)]]);
   }
   $('f').addEventListener('submit', (e) => { e.preventDefault(); check(); });

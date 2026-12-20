@@ -18,7 +18,8 @@
   details p, details ul, details table { margin: 8px 0 4px; }
   table.roles { border-collapse: collapse; width: 100%; }
   table.roles th, table.roles td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid rgba(0,0,0,.08); }
-  table.roles th { white-space: nowrap; }
+  table.roles th { width: 34%; overflow-wrap: anywhere; }
+  table.roles td { overflow-wrap: anywhere; }
   .role-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 12px 0 6px; justify-items: center; }
   .role-shots figure { margin: 0; text-align: center; }
   .role-shots img { display: block; width: 100%; max-width: 220px; height: auto; border-radius: 20px; border: 5px solid #10201f; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
@@ -215,6 +216,10 @@
     <details>
       <summary>Why does the app warn me about my phone, or refuse screenshots?</summary>
       <p>The app checks whether the phone is rooted (Android) or jailbroken (iPhone), because such phones protect stored data less well. Depending on SiSu's setting you see a warning or the app does not open on that phone. On Android, SiSu can also switch off screenshots and screen recording inside the app to protect personal details.</p>
+    </details>
+    <details data-needs="languages" hidden>
+      <summary>How do I change the language?</summary>
+      <p>Choose a language from the menu at the top of these pages. In the app, use the language button on the Welcome screen or My profile → About → Accessibility → Language. English is the default; your choice is kept in this browser or on this phone. Names, messages and other text that people typed stay as written.</p>
     </details>
     <details>
       <summary>How do I delete my account?</summary>

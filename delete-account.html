@@ -46,7 +46,9 @@
 <!-- (account key instead of event code); renderKind() keeps that label in step after a change or a reset. On submit the request is sent, with a reCAPTCHA token when that -->
 <!-- is switched on, and the server's answer is shown. -->
 <script>
-  const { $, cfg, call, show, publicConfig } = Sisu;
+  const { $, cfg, call, show, publicConfig, t } = Sisu;
+  // RECEIVED: the server's answer to a deletion request (08_security_features.sql), here so that it is translated.
+  const RECEIVED = 'If these details match a SiSu account, a deletion request has been recorded. It is reviewed by the organization or SiSu and completed within 30 days.';
   $('pkg').textContent = cfg.androidPackage || '';
   publicConfig();   // loads the reCAPTCHA setting early
   const team = () => document.querySelector('input[name=kind]:checked').value === 'team';
@@ -60,7 +62,7 @@
     body[team() ? 'accountKey' : 'eventCode'] = $('key').value.trim();
     const d = await call('deletionRequest', body, $('msg'), $('go'));
     if (!d) return;
-    show($('msg'), 'ok', d.message);
+    show($('msg'), 'ok', d.message === RECEIVED ? t(RECEIVED) : d.message);
     $('f').reset();
     renderKind();
   });

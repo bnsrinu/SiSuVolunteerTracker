@@ -19,6 +19,7 @@ header .in, main { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 header .in { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
 header a.brand { color: #fff; font-weight: 700; font-size: 20px; text-decoration: none; margin-right: auto; }
 header nav a { color: #d1fae5; text-decoration: none; margin-left: 14px; font-size: 15px; }
+header nav select { margin-left: 14px; font: inherit; font-size: 14px; padding: 4px 6px; border-radius: 6px; border: 1px solid #d1fae5; background: var(--teal-dark); color: #fff; }
 header nav a:hover, header nav a[aria-current] { color: #fff; text-decoration: underline; }
 main { padding-top: 26px; padding-bottom: 56px; }
 h1 { color: var(--teal-dark); font-size: 26px; margin: 0 0 6px; }
