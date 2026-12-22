@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<!-- FILE: portal/vote.html. Public page: vote in a competition by its code or QR code, without a SiSu account -->
+<!-- (actions publicCompetition, publicVote, publicVoteConfirm). The voter gives an email, a phone number or both, -->
+<!-- as the organizer's rules say; the server keeps only keyed fingerprints of them. Optional: the voter's location -->
+<!-- (asked for only when the competition checks it) and a code sent to the email or phone. -->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vote in a SiSu competition</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0 0; font-weight: 400; cursor: pointer; }
+  .opt input { width: auto; margin-top: 4px; }
+  .opt b { display: block; }
+  .bar { height: 10px; background: #e5e7eb; border-radius: 6px; overflow: hidden; margin: 4px 0 12px; }
+  .bar span { display: block; height: 100%; background: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vote in a competition</h1>
+  <p class="muted">Scan the competition's QR code with your phone camera, or type the code shown at the event. You don't need a SiSu account.</p>
+  <div class="card" id="find">
+    <form id="f">
+      <label for="code">Competition code</label>
+      <input id="code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VK7Q4X2M9P">
+      <button id="scan" type="button" hidden>Scan QR code with the camera</button>
+      <button id="go" type="submit">Find competition</button>
+    </form>
+    <video id="cam" playsinline hidden style="width:100%;border-radius:12px;margin-top:14px"></video>
+    <div id="msg" class="msg" role="status" hidden></div>
+  </div>
+  <div class="card" id="comp" hidden>
+    <h2 id="name" style="margin-top:0"></h2>
+    <p id="about"></p>
+    <dl id="out"></dl>
+    <form id="vf" hidden>
+      <p id="howmany" class="muted"></p>
+      <fieldset id="opts" style="border:0;padding:0;margin:0"><legend class="muted">Options</legend></fieldset>
+      <div id="emailBox" hidden>
+        <label for="email">Your email</label>
+        <input id="email" type="email" maxlength="254" autocomplete="email">
+      </div>
+      <div id="phoneBox" hidden>
+        <label for="phone">Your phone number</label>
+        <input id="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+1 555 010 2000">
+      </div>
+      <p class="muted" id="oneVote"></p>
+      <p class="muted" id="where" hidden>This competition counts votes only from people at its place. When you vote, your browser asks to share your location once; it is used to check the distance and is not stored.</p>
+      <p class="muted">Your email and phone number are used only to stop repeat votes. SiSu keeps them only as a fingerprint that can't be turned back into them, so nobody, including the organizer, can see who voted or for what. <a href="privacy.html">Privacy</a></p>
+      <button id="vote" type="submit">Vote</button>
+    </form>
+    <form id="cf" hidden>
+      <p id="sent"></p>
+      <div id="emailCodeBox" hidden>
+        <label for="emailCode">Code from the email</label>
+        <input id="emailCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      </div>
+      <div id="phoneCodeBox" hidden>
+        <label for="phoneCode">Code from the text message</label>
+        <input id="phoneCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      </div>
+      <button id="confirm" type="submit">Confirm my vote</button>
+    </form>
+    <div id="vmsg" class="msg" role="status" hidden></div>
+    <div id="results" hidden>
+      <h2>Results</h2>
+      <p class="muted" id="total"></p>
+      <div id="bars"></div>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="assets/portal.js"></script>
+<!-- Page code. clean(v): the competition code from a typed code, a "SISU:" QR code or a link with ?c=. find(): asks -->
+<!-- the server and shows the competition. vote(): sends the choice, the email and/or phone and, when needed, the -->
+<!-- location; when codes are on, the server answers with a ticket and confirm() sends the codes with it. -->
+<!-- Everything from the server is written with textContent, never as HTML. -->
+<script>
+  const { $, call, show, rows, t } = Sisu;
+  const states = { upcoming: 'Not started yet', open: 'Open for voting', closed: 'Voting has ended' };
+  let comp = null, ticket = '';
+  const clean = (v) => {
+    let s = String(v || '').trim();
+    try { const u = new URL(s); s = u.searchParams.get('c') || s; } catch (_) { /* not a link */ }
+    return s.replace(/^sisu:/i, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 10);
+  };
+  const when = (iso) => (iso ? new Date(iso).toLocaleString(document.documentElement.lang || 'en', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+  function el(tag, props, kids) { const n = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach((k) => n.append(k)); return n; }
+
+  async function find() {
+    $('comp').hidden = true;
+    const d = await call('publicCompetition', { code: clean($('code').value) }, $('msg'), $('go'));
+    if (!d) return;
+    if (!d.found) return show($('msg'), 'err', 'No competition uses this code. Check the code with the organizer.');
+    comp = d.competition;
+    $('comp').hidden = false;
+    $('name').textContent = comp.name;
+    $('about').textContent = comp.about || '';
+    rows($('out'), [['Event', comp.eventName], ['Organization', comp.orgName], ['Status', t(states[comp.state] || comp.state)],
+      ['Voting starts', when(comp.startsAt)], ['Voting ends', when(comp.endsAt)]]);
+    const open = comp.state === 'open';
+    $('vf').hidden = !open;
+    $('cf').hidden = true;
+    $('vmsg').hidden = true;
+    if (open) {
+      const box = $('opts');
+      box.querySelectorAll('label').forEach((n) => n.remove());
+      comp.options.forEach((o) => {
+        const input = el('input', { type: comp.multi ? 'checkbox' : 'radio', name: 'opt', value: o.id });
+        box.append(el('label', { className: 'opt' }, [input, el('span', {}, [el('b', { textContent: o.name }), o.about ? el('span', { className: 'muted', textContent: o.about }) : ''])]));
+      });
+      $('howmany').textContent = comp.multi ? t('Choose up to') + ' ' + comp.maxChoices + '.' : t('Choose one option.');
+      const id = comp.identity;
+      $('emailBox').hidden = id === 'phone';
+      $('phoneBox').hidden = id === 'email';
+      $('email').required = id !== 'phone';
+      $('phone').required = id !== 'email';
+      $('oneVote').textContent = t(id === 'both' ? 'Each email and each phone number can vote once in this competition.'
+        : id === 'phone' ? 'Each phone number can vote once in this competition.' : 'Each email can vote once in this competition.');
+      $('where').hidden = !comp.location;
+    } else if (comp.state === 'upcoming') {
+      show($('vmsg'), 'warn', 'Voting has not started yet. Come back when it opens.');
+    } else {
+      show($('vmsg'), 'warn', 'Voting has ended.');
+    }
+    results(comp);
+  }
+
+  function results(c) {
+    $('results').hidden = !Array.isArray(c.results);
+    if (!Array.isArray(c.results)) return;
+    $('total').textContent = t('Total votes') + ': ' + c.votes;
+    $('bars').replaceChildren(...c.results.map((r) => el('div', {}, [
+      el('div', { textContent: r.name + ' · ' + r.votes + ' (' + r.percent + '%)' }),
+      el('div', { className: 'bar' }, [el('span', { style: 'width:' + Math.max(0, Math.min(100, Number(r.percent) || 0)) + '%' })]),
+    ])));
+  }
+
+  // place(): the browser's location once, or null when refused or not available.
+  const place = () => new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition((p) => resolve({ lat: String(p.coords.latitude), lng: String(p.coords.longitude), accuracy: String(Math.round(p.coords.accuracy)) }),
+      () => resolve(null), { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+
+  async function vote() {
+    const chosen = [...document.querySelectorAll('input[name="opt"]:checked')].map((i) => i.value);
+    if (!chosen.length) return show($('vmsg'), 'err', 'Choose an option.');
+    if (comp.multi && chosen.length > comp.maxChoices) return show($('vmsg'), 'err', t('Choose up to') + ' ' + comp.maxChoices + '.');
+    const fields = { code: comp.code, choices: chosen.join(',') };
+    if (comp.identity !== 'phone') fields.email = $('email').value.trim();
+    if (comp.identity !== 'email') fields.phone = $('phone').value.trim();
+    if (comp.location) {
+      const p = await place();
+      if (!p) return show($('vmsg'), 'err', 'This competition needs your location. Allow location for this page and try again.');
+      Object.assign(fields, p);
+    }
+    const d = await call('publicVote', fields, $('vmsg'), $('vote'));
+    if (!d) return;
+    if (d.voted) return done();
+    ticket = d.ticket;
+    $('vf').hidden = true;
+    $('cf').hidden = false;
+    $('emailCodeBox').hidden = d.sentTo === 'phone';
+    $('phoneCodeBox').hidden = d.sentTo === 'email';
+    $('sent').textContent = t(d.sentTo === 'both' ? 'We sent a code to your email and one to your phone. Enter them to confirm your vote.'
+      : d.sentTo === 'phone' ? 'We sent a code to your phone. Enter it to confirm your vote.' : 'We sent a code to your email. Enter it to confirm your vote.');
+  }
+
+  async function confirmVote() {
+    const d = await call('publicVoteConfirm', { ticket, emailCode: $('emailCode').value.trim(), phoneCode: $('phoneCode').value.trim() }, $('vmsg'), $('confirm'));
+    if (!d) return;
+    if (d.voted) return done();
+    show($('vmsg'), 'err', t('That code is not right.') + ' ' + t('Tries left:') + ' ' + d.triesLeft);
+  }
+
+  function done() {
+    $('vf').hidden = true;
+    $('cf').hidden = true;
+    show($('vmsg'), 'ok', 'Thank you. Your vote is counted.');
+  }
+
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); find(); });
+  $('vf').addEventListener('submit', (e) => { e.preventDefault(); vote(); });
+  $('cf').addEventListener('submit', (e) => { e.preventDefault(); confirmVote(); });
+  const start = new URLSearchParams(location.search).get('c');
+  if (start) { $('code').value = clean(start); find(); }
+
+  // Camera scanning uses the browser's built-in barcode reader where there is one. The picture never leaves the phone.
+  if ('BarcodeDetector' in window && navigator.mediaDevices) {
+    $('scan').hidden = false;
+    $('scan').addEventListener('click', async () => {
+      const video = $('cam');
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      } catch (_) {
+        return show($('msg'), 'err', 'The camera could not be opened. Type the competition code instead.');
+      }
+      video.srcObject = stream;
+      video.hidden = false;
+      await video.play();
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const stop = () => { stream.getTracks().forEach((tr) => tr.stop()); video.hidden = true; };
+      const started = Date.now();
+      (async function look() {
+        if (Date.now() - started > 30000) return stop();
+        try {
+          const found = await detector.detect(video);
+          if (found.length) { stop(); $('code').value = clean(found[0].rawValue); return find(); }
+        } catch (_) { /* keep looking */ }
+        requestAnimationFrame(look);
+      })();
+    });
+  }
+</script>
+</body>
+</html>

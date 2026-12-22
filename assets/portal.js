@@ -17,7 +17,7 @@
 
   // Header and footer, so every page stays in step.
   // pages: file name and label of each page. here: the page now open.
-  const pages = [['index.html', 'Home'], ['certificate.html', 'Certificate check'], ['checkin.html', 'Event check'],
+  const pages = [['index.html', 'Home'], ['certificate.html', 'Certificate check'], ['checkin.html', 'Event check'], ['vote.html', 'Vote'],
     ['delete-account.html', 'Delete account'], ['help.html', 'Help'], ['privacy.html', 'Privacy']];
   const here = location.pathname.split('/').pop() || 'index.html';
   // el(tag, props, kids): creates an element with properties and children (never from an HTML string).
@@ -115,12 +115,13 @@
   }
 
   // Calls one public action and returns its data, or shows the error in `box` and returns null.
-  // Only the deletion request carries a reCAPTCHA token.
+  // Only the deletion request and a vote carry a reCAPTCHA token (CAPTCHA).
+  const CAPTCHA = ['deletionRequest', 'publicVote'];
   async function call(action, fields, box, button) {
     if (button) button.disabled = true;
     box.hidden = true;
     try {
-      const r = await post({ action, ...fields, ...(action === 'deletionRequest' ? await captchaFields(action) : {}) });
+      const r = await post({ action, ...fields, ...(CAPTCHA.includes(action) ? await captchaFields(action) : {}) });
       if (r.ok) return r.data;
       show(box, 'err', r.error || 'Something went wrong. Please try again.');
     } catch (_) {
